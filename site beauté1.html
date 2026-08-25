@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Institut Soleil Beauté Sandrine — Gif-sur-Yvette</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#241118;
+    --plum:#4a1f35;
+    --gold:#e7a73f;
+    --gold-deep:#c9852a;
+    --coral:#f1614a;
+    --peach:#fbdfd2;
+    --cream:#fff8f1;
+    --blanc:#ffffff;
+    --line:rgba(36,17,24,0.12);
+    --muted:#7a6a70;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Manrope',sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  .display{font-family:'Bricolage Grotesque',sans-serif;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 32px;}
+  :focus-visible{outline:2px solid var(--coral);outline-offset:3px;}
+  .eyebrow{
+    font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;
+    color:var(--coral);font-weight:700;
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,248,241,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{display:flex;align-items:center;justify-content:space-between;padding:18px 32px;}
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.15rem;letter-spacing:-0.01em;}
+  .brand-mark{width:30px;height:30px;flex-shrink:0;}
+  .navlinks{display:flex;gap:30px;font-size:0.88rem;font-weight:600;}
+  .navlinks a{opacity:0.7;transition:opacity .2s;}
+  .navlinks a:hover{opacity:1;}
+  .nav-cta{
+    background:var(--ink);color:var(--cream);
+    padding:11px 22px;border-radius:100px;font-size:0.85rem;font-weight:700;
+    transition:background .2s, transform .2s;white-space:nowrap;
+  }
+  .nav-cta:hover{background:var(--coral);transform:translateY(-1px);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    padding:88px 0 130px;
+    clip-path:polygon(0 0,100% 0,100% 92%,0 100%);
+    background:linear-gradient(180deg,var(--cream) 0%,var(--peach) 100%);
+  }
+  .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr 0.9fr;gap:40px;align-items:center;}
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--blanc);border:1px solid var(--line);border-radius:100px;
+    padding:6px 16px 6px 6px;font-size:0.82rem;font-weight:700;margin-bottom:24px;
+  }
+  .hero-badge .score{
+    background:var(--ink);color:var(--gold);border-radius:100px;
+    width:26px;height:26px;display:flex;align-items:center;justify-content:center;
+    font-size:0.72rem;
+  }
+  h1.hero-title{
+    font-family:'Bricolage Grotesque',sans-serif;
+    font-size:clamp(2.6rem,5.6vw,4.4rem);
+    font-weight:800;line-height:0.98;letter-spacing:-0.02em;
+  }
+  h1.hero-title .accent{color:var(--coral);}
+  .hero-sub{margin-top:22px;max-width:42ch;font-size:1.06rem;color:#4a3a40;}
+  .hero-actions{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:100px;
+    font-size:0.9rem;font-weight:700;transition:transform .2s, background .2s, color .2s;
+    border:1.5px solid transparent;
+  }
+  .btn-primary{background:var(--coral);color:var(--blanc);}
+  .btn-primary:hover{background:var(--ink);transform:translateY(-1px);}
+  .btn-ghost{border-color:var(--ink);color:var(--ink);}
+  .btn-ghost:hover{background:var(--ink);color:var(--cream);}
+
+  .hero-orb{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;}
+  .hero-orb svg{width:100%;max-width:420px;}
+  .rays{transform-origin:210px 210px;animation:spin 60s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  @media (prefers-reduced-motion:reduce){ .rays{animation:none;} }
+
+  /* ---------- INFO BAR ---------- */
+  .infobar{margin-top:-64px;position:relative;z-index:3;}
+  .infobar .card{
+    background:var(--blanc);border-radius:20px;
+    box-shadow:0 20px 50px -20px rgba(36,17,24,0.25);
+    display:grid;grid-template-columns:repeat(4,1fr);
+  }
+  .infobar-item{padding:26px 26px;border-left:1px solid var(--line);}
+  .infobar-item:first-child{border-left:none;}
+  .infobar-item svg{width:18px;height:18px;color:var(--coral);margin-bottom:10px;}
+  .infobar-item .label{font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;}
+  .infobar-item .value{font-size:0.9rem;font-weight:700;}
+  .infobar-item .value a{color:var(--coral);}
+  .status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#d9503c;margin-right:6px;}
+
+  /* ---------- SECTION generic ---------- */
+  section{padding:96px 0;}
+  .section-head{max-width:600px;margin-bottom:48px;}
+  .section-head .eyebrow{display:block;margin-bottom:12px;}
+  .section-head h2{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:800;letter-spacing:-0.015em;}
+  .section-head p{margin-top:12px;color:var(--muted);}
+
+  /* ---------- SERVICES / TAGS ---------- */
+  .tags-row{display:flex;flex-wrap:wrap;gap:12px;}
+  .tag-chip{
+    background:var(--blanc);border:1.5px solid var(--line);border-radius:100px;
+    padding:12px 20px;font-size:0.9rem;font-weight:700;display:flex;align-items:center;gap:8px;
+    transition:border-color .2s, background .2s;
+  }
+  .tag-chip:hover{border-color:var(--coral);background:var(--peach);}
+  .tag-chip .count{color:var(--coral);font-weight:800;}
+
+  /* ---------- PROPRIETAIRE POST ---------- */
+  .owner-post{
+    margin-top:56px;
+    background:var(--ink);color:var(--cream);
+    border-radius:20px;padding:36px;
+    display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;
+  }
+  .owner-post .icon{
+    width:52px;height:52px;border-radius:14px;background:var(--gold);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .owner-post .icon svg{width:26px;height:26px;color:var(--ink);}
+  .owner-post .label{font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;}
+  .owner-post .title{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:1.15rem;}
+  .owner-post .date{font-size:0.8rem;color:#d8c9cf;margin-top:4px;}
+
+  /* ---------- AVIS ---------- */
+  .avis{background:var(--blanc);}
+  .rating-panel{
+    display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center;
+    margin-bottom:56px;padding-bottom:48px;border-bottom:1px solid var(--line);
+  }
+  .rating-big{font-family:'Bricolage Grotesque',sans-serif;font-size:4.4rem;font-weight:800;line-height:1;}
+  .rating-stars{display:flex;gap:3px;margin:10px 0 6px;}
+  .rating-stars svg{width:16px;height:16px;fill:var(--gold);}
+  .rating-count{font-size:0.85rem;color:var(--muted);}
+  .bars{display:flex;flex-direction:column;gap:8px;}
+  .bar-row{display:grid;grid-template-columns:16px 1fr;gap:12px;align-items:center;font-size:0.8rem;color:var(--muted);}
+  .bar-track{height:7px;border-radius:100px;background:var(--peach);overflow:hidden;}
+  .bar-fill{height:100%;background:var(--coral);border-radius:100px;}
+
+  .avis-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .avis-card{
+    background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:28px;
+    display:flex;flex-direction:column;gap:14px;
+  }
+  .avis-top{display:flex;align-items:center;gap:12px;}
+  .avatar{
+    width:40px;height:40px;border-radius:50%;background:var(--peach);color:var(--coral);
+    display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;
+    font-weight:700;font-size:0.95rem;flex-shrink:0;
+  }
+  .avis-name{font-size:0.9rem;font-weight:700;}
+  .avis-meta{font-size:0.76rem;color:var(--muted);}
+  .avis-stars{display:flex;gap:2px;}
+  .avis-stars svg{width:12px;height:12px;fill:var(--gold);}
+  .avis-text{font-size:0.9rem;color:#3f2e34;flex-grow:1;}
+  .avis-date{font-size:0.76rem;color:var(--muted);}
+  .owner-reply{
+    background:var(--blanc);border-radius:12px;padding:14px 16px;font-size:0.82rem;color:var(--muted);
+    border-left:3px solid var(--coral);
+  }
+  .owner-reply strong{color:var(--ink);display:block;font-size:0.78rem;margin-bottom:4px;}
+
+  /* ---------- SIMILAIRES ---------- */
+  .similaires{background:var(--peach);}
+  .sim-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  .sim-card{
+    background:var(--blanc);border-radius:16px;padding:22px;
+    display:flex;flex-direction:column;gap:10px;
+  }
+  .sim-card .name{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:0.98rem;}
+  .sim-card .meta{display:flex;align-items:center;gap:6px;font-size:0.82rem;color:var(--muted);}
+  .sim-card .meta svg{width:13px;height:13px;fill:var(--gold);}
+  .sim-card .type{font-size:0.76rem;color:var(--muted);}
+
+  /* ---------- CONTACT ---------- */
+  .contact{background:var(--ink);color:var(--cream);}
+  .contact .section-head h2{color:var(--blanc);}
+  .contact .section-head p{color:#d8c9cf;}
+  .contact .eyebrow{color:var(--gold);}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
+  .contact-list{display:flex;flex-direction:column;gap:26px;}
+  .contact-row{display:flex;gap:16px;align-items:flex-start;}
+  .contact-row svg{width:20px;height:20px;flex-shrink:0;margin-top:3px;color:var(--gold);}
+  .contact-row .label{font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:#c9b8bf;margin-bottom:5px;}
+  .contact-row .value{font-size:1rem;font-weight:600;}
+  .contact-row .value a{color:var(--gold);}
+  .hours-table{margin-top:6px;border-top:1px solid rgba(255,255,255,0.14);padding-top:14px;font-size:0.86rem;}
+  .hours-table div{display:flex;justify-content:space-between;padding:5px 0;color:#d8c9cf;}
+  .hours-table div.today{color:var(--blanc);font-weight:700;}
+  .map-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:16px;overflow:hidden;}
+  .map-visual{
+    aspect-ratio:4/3;position:relative;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(255,255,255,0.06) 28px),
+      repeating-linear-gradient(90deg, transparent, transparent 27px, rgba(255,255,255,0.06) 28px);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .map-pin{display:flex;flex-direction:column;align-items:center;gap:8px;}
+  .map-pin svg{width:34px;height:34px;color:var(--coral);}
+  .map-pin span{font-size:0.78rem;color:#d8c9cf;text-align:center;}
+  .map-card-foot{padding:16px 20px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,0.14);gap:12px;flex-wrap:wrap;}
+  .map-card-foot a{font-size:0.85rem;font-weight:700;color:var(--gold);}
+
+  footer{background:#180a0f;color:#b5a1a8;padding:36px 0;font-size:0.82rem;}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+  footer .brand-foot{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;color:var(--blanc);}
+
+  @media (max-width:920px){
+    .navlinks{display:none;}
+    .hero .wrap{grid-template-columns:1fr;}
+    .hero-orb{order:-1;max-width:260px;margin:0 auto;}
+    .infobar .card{grid-template-columns:repeat(2,1fr);}
+    .infobar-item:nth-child(3){border-left:none;}
+    .rating-panel{grid-template-columns:1fr;}
+    .avis-grid{grid-template-columns:1fr;}
+    .sim-grid{grid-template-columns:repeat(2,1fr);}
+    .contact-grid{grid-template-columns:1fr;}
+    .owner-post{grid-template-columns:auto 1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="#top" class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none">
+        <circle cx="20" cy="20" r="8" fill="#f1614a"/>
+        <g stroke="#e7a73f" stroke-width="2.4" stroke-linecap="round">
+          <line x1="20" y1="2" x2="20" y2="8"/>
+          <line x1="20" y1="32" x2="20" y2="38"/>
+          <line x1="2" y1="20" x2="8" y2="20"/>
+          <line x1="32" y1="20" x2="38" y2="20"/>
+          <line x1="7" y1="7" x2="11" y2="11"/>
+          <line x1="29" y1="29" x2="33" y2="33"/>
+          <line x1="33" y1="7" x2="29" y2="11"/>
+          <line x1="11" y1="29" x2="7" y2="33"/>
+        </g>
+      </svg>
+      Soleil Beauté
+    </a>
+    <div class="navlinks">
+      <a href="#services">Soins</a>
+      <a href="#avis">Avis</a>
+      <a href="#apropos">À propos</a>
+    </div>
+    <a class="nav-cta" href="#apropos">Réserver en ligne</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="hero-badge">
+          <span class="score">4,9</span>
+          115 avis vérifiés
+        </span>
+        <h1 class="hero-title">Prenez soin<br>de votre <span class="accent">éclat.</span></h1>
+        <p class="hero-sub">L'Institut Soleil Beauté Sandrine vous accueille à Gif-sur-Yvette pour des soins du visage, épilations et massages sur-mesure, avec des conseils personnalisés à chaque visite.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#apropos">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+            Réserver en ligne
+          </a>
+          <a class="btn btn-ghost" href="tel:0160194280">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            01 60 19 42 80
+          </a>
+        </div>
+      </div>
+      <div class="hero-orb" aria-hidden="true">
+        <svg viewBox="0 0 420 420">
+          <g class="rays">
+            <g stroke="#e7a73f" stroke-width="4" stroke-linecap="round" opacity="0.55">
+              <line x1="210" y1="30" x2="210" y2="70"/>
+              <line x1="210" y1="350" x2="210" y2="390"/>
+              <line x1="30" y1="210" x2="70" y2="210"/>
+              <line x1="350" y1="210" x2="390" y2="210"/>
+              <line x1="83" y1="83" x2="110" y2="110"/>
+              <line x1="310" y1="310" x2="337" y2="337"/>
+              <line x1="337" y1="83" x2="310" y2="110"/>
+              <line x1="110" y1="310" x2="83" y2="337"/>
+              <line x1="210" y1="10" x2="210" y2="45" opacity="0.3"/>
+              <line x1="210" y1="375" x2="210" y2="410" opacity="0.3"/>
+              <line x1="10" y1="210" x2="45" y2="210" opacity="0.3"/>
+              <line x1="375" y1="210" x2="410" y2="210" opacity="0.3"/>
+            </g>
+          </g>
+          <circle cx="210" cy="210" r="130" fill="#fbdfd2"/>
+          <circle cx="210" cy="210" r="98" fill="#f1614a"/>
+          <circle cx="210" cy="210" r="62" fill="#e7a73f"/>
+          <circle cx="210" cy="210" r="30" fill="#fff8f1"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="infobar">
+    <div class="wrap">
+      <div class="card">
+        <div class="infobar-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div class="label">Adresse</div>
+          <div class="value">27 bis Rue Juliette Adam<br>91190 Gif-sur-Yvette</div>
+        </div>
+        <div class="infobar-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          <div class="label">Horaires</div>
+          <div class="value"><span class="status-dot"></span>Fermé — ouvre mardi à 10:00</div>
+        </div>
+        <div class="infobar-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <div class="label">Téléphone</div>
+          <div class="value">01 60 19 42 80</div>
+        </div>
+        <div class="infobar-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18"/></svg>
+          <div class="label">Sites</div>
+          <div class="value"><a href="https://www.ikosoft.com" target="_blank" rel="noopener">ikosoft.com</a> · <a href="https://www.marycohr.com" target="_blank" rel="noopener">marycohr.com</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Ce qu'on vient chercher ici</span>
+        <h2>Les soins les plus demandés</h2>
+        <p>D'après les avis laissés par la clientèle de l'institut.</p>
+      </div>
+      <div class="tags-row">
+        <span class="tag-chip">Soin du visage <span class="count">11</span></span>
+        <span class="tag-chip">Épilation <span class="count">10</span></span>
+        <span class="tag-chip">Soins <span class="count">9</span></span>
+        <span class="tag-chip">Esthéticienne <span class="count">9</span></span>
+        <span class="tag-chip">Massage relaxant</span>
+        <span class="tag-chip">Anti-âge</span>
+        <span class="tag-chip">Conseils personnalisés</span>
+      </div>
+
+      <div class="owner-post">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.5 6.5L21 11l-6.5 2.5L12 20l-2.5-6.5L3 11l6.5-2.5z"/></svg>
+        </div>
+        <div>
+          <div class="label">Actualité de l'institut</div>
+          <div class="title">Formation Expertise Anti-Âge</div>
+          <div class="date">Publié le 31 mars 2026</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="avis" id="avis">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Avis clients</span>
+        <h2>Ce qu'on en dit</h2>
+      </div>
+
+      <div class="rating-panel">
+        <div>
+          <div class="rating-big">4,9</div>
+          <div class="rating-stars">
+            <svg viewBox="0 0 20 20"><polygon points="10,1 12.6,7 19,7.6 14,12 15.5,18.3 10,15 4.5,18.3 6,12 1,7.6 7.4,7"/></svg>
+            <svg viewBox="0 0 20 20"><polygon points="10,1 12.6,7 19,7.6 14,12 15.5,18.3 10,15 4.5,18.3 6,12 1,7.6 7.4,7"/></svg>
+            <svg viewBox="0 0 20 20"><polygon points="10,1 12.6,7 19,7.6 14,12 15.5,18.3 10,15 4.5,18.3 6,12 1,7.6 7.4,7"/></svg>
+            <svg viewBox="0 0 20 20"><polygon points="10,1 12.6,7 19,7.6 14,12 15.5,18.3 10,15 4.5,18.3 6,12 1,7.6 7.4,7"/></svg>
+            <svg viewBox="0 0 20 20"><polygon points="10,1 12.6,7 19,7.6 14,12 15.5,18.3 10,15 4.5,18.3 6,12 1,7.6 7.4,7"/></svg>
+          </div>
+          <div class="rating-count">115 avis Google</div>
+        </div>
+        <div class="bars">
+          <div class="bar-row"><span>5</span><div class="bar-track"><div class="bar-fill" style="width:94%;"></div></div></div>
+          <div class="bar-row"><span>4</span><div class="bar-track"><div class="bar-fill" style="width:4%;"></div></div></div>
+          <div class="bar-row"><span>3</span><div class="bar-track"><div class="bar-fill" style="width:1%;"></div></div></div>
+          <div class="bar-row"><span>2</span><div class="bar-track"><div class="bar-fill" style="width:0.5%;"></div></div></div>
+          <div class="bar-row"><span>1</span><div class="bar-track"><div class="bar-fill" style="width:0.5%;"></div></div></div>
+        </div>
+      </div>
+
+      <div class="avis-grid">
+        <article class="avis-card">
+          <div class="avis-top">
+            <div class="avatar">SF</div>
+            <div>
+              <div class="avis-name">Sandrine Frilley</div>
+              <div class="avis-meta">2 avis</div>
+            </div>
+          </div>
+          <div class="avis-stars">
+            <svg viewBox="0 0 20 20"><polygon points="10,1 12.6,7 19,7.6 14,12 15.5,18.3 10,15 4.5,18.3 6,12 1,7.6 7.4,7"/></svg>
+            <svg viewBox="0 0 20 20"><polygon points="10,1 12.6,7 19,7.6 14,12 15.5,18.3 10,15 4.5,18.3 6,12 1,7.6 7.4,7"/></svg>
+            <svg viewBox="0 0 20 20"><polygon points="10,1 12.6,7 19,7.6 14,12 15.5,18.3 10,15 4.5,18.3 6,12 1,7.6 7.4,7"/></svg>
+            <svg viewBox="0 0 20 20"><polygon points="10,1 12.6,7 19,7.6 14,12 15.5,18.3 10,15 4.5,18.3 6,12 1,7.6 7.4,7"/></svg>
+            <svg viewBox="0 0 20 20"><polygon points="10,1 12.6,7 19,7.6 14,12 15.5,18.3 10,15 4.5,18.3 6,12 1,7.6 7.4,7"/></svg>
+          </div>
+          <p class="avis-text">Depuis que je fais mes soins avec Sandrine, ma peau est beaucoup plus lumineuse, les pores se resserrent et j'ai nettement moins de boutons. Elle est toujours de très bon conseil et prend le temps de recommander les produits adaptés. Je recommande sans hésiter !</p>
+          <div class="avis-date">Il y a 3 mois · Visité en mai</div>
+          <div class="owner-reply"><strong>Réponse du propriétaire</strong>Merci pour ce témoignage positif, nous sommes ravis que les soins vous conviennent autant.</div>
+        </article>
+
+        <article class="avis-card">
+          <div class="avis-top">
+            <div class="avatar">JM</div>
+            <div>
+              <div class="avis-name">Julie M.</div>
+              <div class="avis-meta">Local Guide · 8 avis</div>
+            </div>
+          </div>
+          <div class="avis-stars">
+            <svg viewBox="0 0 20 20"><polygon points="10,1 12.6,7 19,7.6 14,12 15.5,18.3 10,15 4.5,18.3 6,12 1,7.6 7.4,7"/></svg>
+            <svg viewBox="0 0 20 20"><polygon points="10,1 12.6,7 19,7.6 14,12 15.5,18.3 10,15 4.5,18.3 6,12 1,7.6 7.4,7"/></svg>
+            <svg viewBox="0 0 20 20"><polygon points="10,1 12.6,7 19,7.6 14,12 15.5,18.3 10,15 4.5,18.3 6,12 1,7.6 7.4,7"/></svg>
+            <svg viewBox="0 0 20 20"><polygon points="10,1 12.6,7 19,7.6 14,12 15.5,18.3 10,15 4.5,18.3 6,12 1,7.6 7.4,7"/></svg>
+            <svg viewBox="0 0 20 20"><polygon points="10,1 12.6,7 19,7.6 14,12 15.5,18.3 10,15 4.5,18.3 6,12 1,7.6 7.4,7"/></svg>
+          </div>
+          <p class="avis-text">J'ai réalisé un soin du visage grâce à une Wonderbox, une première pour moi. Sandrine a été très claire et bienveillante, elle m'a proposé un soin adapté à ma peau : un vrai moment de détente. Je recommande chaudement cet institut !</p>
+          <div class="avis-date">Il y a 2 mois · Visité en juin</div>
+          <div class="owner-reply"><strong>Réponse du propriétaire</strong>Merci sincèrement pour ce retour, c'est gratifiant de lire que le moment vous a fait du bien.</div>
+        </article>
+
+        <article class="avis-card">
+          <div class="avis-top">
+            <div class="avatar">NB</div>
+            <div>
+              <div class="avis-name">Nora Benakki</div>
+              <div class="avis-meta">1 avis</div>
+            </div>
+          </div>
+          <div class="avis-stars">
+            <svg viewBox="0 0 20 20"><polygon points="10,1 12.6,7 19,7.6 14,12 15.5,18.3 10,15 4.5,18.3 6,12 1,7.6 7.4,7"/></svg>
+            <svg viewBox="0 0 20 20"><polygon points="10,1 12.6,7 19,7.6 14,12 15.5,18.3 10,15 4.5,18.3 6,12 1,7.6 7.4,7"/></svg>
+            <svg viewBox="0 0 20 20"><polygon points="10,1 12.6,7 19,7.6 14,12 15.5,18.3 10,15 4.5,18.3 6,12 1,7.6 7.4,7"/></svg>
+          </div>
+          <p class="avis-text">J'ai réalisé un massage destressant d'1 heure pour mon anniversaire, qui n'a finalement pas duré 50 minutes. J'ai demandé des explications sur cet écart.</p>
+          <div class="avis-date">Il y a 1 mois · Visité en juillet</div>
+          <div class="owner-reply"><strong>Réponse du propriétaire</strong>Merci d'avoir partagé votre expérience, je comprends votre déception et reste à votre écoute.</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="similaires">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Dans le même esprit</span>
+        <h2>Instituts recherchés à proximité</h2>
+      </div>
+      <div class="sim-grid">
+        <div class="sim-card">
+          <div class="name">Sensoon</div>
+          <div class="meta">
+            <svg viewBox="0 0 20 20"><polygon points="10,1 12.6,7 19,7.6 14,12 15.5,18.3 10,15 4.5,18.3 6,12 1,7.6 7.4,7"/></svg>
+            5,0 (17)
+          </div>
+          <div class="type">Institut de beauté</div>
+        </div>
+        <div class="sim-card">
+          <div class="name">Villa Esthética</div>
+          <div class="meta">
+            <svg viewBox="0 0 20 20"><polygon points="10,1 12.6,7 19,7.6 14,12 15.5,18.3 10,15 4.5,18.3 6,12 1,7.6 7.4,7"/></svg>
+            4,4 (43)
+          </div>
+          <div class="type">Institut de beauté</div>
+        </div>
+        <div class="sim-card">
+          <div class="name">Cocci'nail</div>
+          <div class="meta">
+            <svg viewBox="0 0 20 20"><polygon points="10,1 12.6,7 19,7.6 14,12 15.5,18.3 10,15 4.5,18.3 6,12 1,7.6 7.4,7"/></svg>
+            5,0 (14)
+          </div>
+          <div class="type">Institut de beauté</div>
+        </div>
+        <div class="sim-card">
+          <div class="name">LMN Beauté</div>
+          <div class="meta">
+            <svg viewBox="0 0 20 20"><polygon points="10,1 12.6,7 19,7.6 14,12 15.5,18.3 10,15 4.5,18.3 6,12 1,7.6 7.4,7"/></svg>
+            5,0 (2)
+          </div>
+          <div class="type">Institut de beauté</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="apropos">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">À propos</span>
+        <h2>Venir à l'institut</h2>
+        <p>Au cœur de Gif-sur-Yvette, Rue Juliette Adam.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-list">
+          <div class="contact-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <div>
+              <div class="label">Adresse</div>
+              <div class="value">27 bis Rue Juliette Adam, 91190 Gif-sur-Yvette</div>
+            </div>
+          </div>
+          <div class="contact-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <div>
+              <div class="label">Téléphone</div>
+              <div class="value"><a href="tel:0160194280">01 60 19 42 80</a></div>
+            </div>
+          </div>
+          <div class="contact-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            <div style="width:100%;">
+              <div class="label">Horaires</div>
+              <div class="hours-table">
+                <div><span>Lundi</span><span>Fermé</span></div>
+                <div class="today"><span>Mardi</span><span>10:00 – 19:00</span></div>
+                <div><span>Mercredi – Vendredi</span><span>09:30 – 19:00</span></div>
+                <div><span>Samedi</span><span>09:00 – 18:00</span></div>
+                <div><span>Dimanche</span><span>Fermé</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="map-card">
+          <div class="map-visual">
+            <div class="map-pin">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C7.6 2 4 5.6 4 10c0 6 8 12 8 12s8-6 8-12c0-4.4-3.6-8-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
+              <span>27 bis Rue Juliette Adam<br>91190 Gif-sur-Yvette</span>
+            </div>
+          </div>
+          <div class="map-card-foot">
+            <span style="font-size:0.8rem;color:#d8c9cf;">Code Plus : P42G+MQ Gif-sur-Yvette</span>
+            <a href="https://www.google.com/maps/search/?api=1&query=27+bis+Rue+Juliette+Adam+91190+Gif-sur-Yvette" target="_blank" rel="noopener">Itinéraire →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="brand-foot">Institut Soleil Beauté Sandrine — Gif-sur-Yvette</span>
+    <span>27 bis Rue Juliette Adam, 91190 Gif-sur-Yvette · 01 60 19 42 80</span>
+  </div>
+</footer>
+
+</body>
+</html>
